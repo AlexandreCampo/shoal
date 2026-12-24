@@ -1,0 +1,23 @@
+{
+  "description": "Nothing marks any place. Do the robots form one group?",
+  "parameters": {
+    "robots": {"value": 30, "about": "Number of robots", "low": 2, "high": 200},
+    "duration": {"value": 1200, "about": "Length of a trial", "unit": "s"},
+    "size": {"value": 2, "about": "Radius of the arena", "unit": "m", "low": 0.5, "high": 6}
+  },
+  "scenario": {
+    "duration": "=duration",
+    "arena": {"circle": [0, 0, "=size"]},
+    "robots": {"n": "=robots"},
+    "senses": ["proximity", "neighbours"],
+    "measures": [
+      {
+        "name": "largest_cluster",
+        "label": "Robots in the largest group (share)",
+        "link": 0.15,
+        "window": 60
+      },
+      {"name": "wall_contact", "label": "Time against the wall (share)", "window": 60}
+    ]
+  }
+}

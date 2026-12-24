@@ -1,0 +1,13 @@
+[package]
+name = "shoal-engine"
+version = "0.1.0"
+edition = "2021"
+description = "Engine of Shoal: programs, networks and assemblies compiled to one controller per robot, run on the simulator, evolved or taught; no external crates"
+
+[dependencies]
+shoal-sim = { path = "../sim" }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

@@ -1,0 +1,47 @@
+{
+  "description": "Forage with a non-linear response to marks (a strong trail is chosen) and, if wanted, turning back after contacts in front (a crowded trail is left). No memory of trips. A guide gives the direction, a search turns to either side while there is nothing to follow, one module steers and one keeps clear of others.",
+  "outputs": [
+    {"name": "speed", "type": "motor"},
+    {"name": "turn", "type": "motor"},
+    {"name": "deposit", "type": "level"}
+  ],
+  "modules": [
+    {
+      "id": "guide",
+      "controller": "controllers/foraging/modules/guide, two feedbacks.py",
+      "values": {
+        "dose": 0.05,
+        "m": 4,
+        "half": 0.5,
+        "rate": 4,
+        "base": 0.5,
+        "back_rate": 0,
+        "band": 0.4,
+        "fade": 0,
+        "along": 0
+      }
+    },
+    {"id": "search", "controller": "controllers/foraging/modules/search, either side.py"},
+    {
+      "id": "mover",
+      "controller": "controllers/foraging/modules/steer.py",
+      "values": {"gain": 0.331, "face": 0.6}
+    },
+    {
+      "id": "clear",
+      "controller": "controllers/foraging/modules/keep clear.py",
+      "values": {"limit": 0.99}
+    }
+  ],
+  "wires": [
+    {"from": "guide.dy", "to": "mover.dy"},
+    {"from": "search.dy", "to": "mover.dy"},
+    {"from": "mover.v", "to": "clear.v"},
+    {"from": "mover.w", "to": "clear.w"},
+    {"from": "clear.speed", "to": "out.speed"},
+    {"from": "clear.turn", "to": "out.turn"},
+    {"from": "guide.mark", "to": "out.deposit"},
+    {"from": "guide.at_search", "to": "search.active"},
+    {"from": "guide.dx", "to": "mover.dx"}
+  ]
+}

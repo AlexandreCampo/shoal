@@ -1,0 +1,6 @@
+{
+  "description": "Steep response: 20 robots choose one of two equal sources.",
+  "values": {
+    "guide": {"half": 0.5, "base": 0.02, "band": 0.4, "dose": 0.05, "m": 4, "rate": 11.66705557798893}
+  }
+}

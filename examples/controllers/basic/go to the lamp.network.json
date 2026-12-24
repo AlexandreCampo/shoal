@@ -1,0 +1,52 @@
+{
+  "description": "A network that can be taught by the program “go to the lamp”. Untrained at first.",
+  "inputs": [
+    {
+      "name": "prox0",
+      "type": "level",
+      "reads": {"source": "prox0"}
+    },
+    {
+      "name": "prox1",
+      "type": "level",
+      "reads": {"source": "prox1"}
+    },
+    {
+      "name": "prox2",
+      "type": "level",
+      "reads": {"source": "prox2"}
+    },
+    {
+      "name": "prox6",
+      "type": "level",
+      "reads": {"source": "prox6"}
+    },
+    {
+      "name": "prox7",
+      "type": "level",
+      "reads": {"source": "prox7"}
+    },
+    {
+      "name": "light",
+      "type": "level",
+      "reads": {"source": "light"}
+    },
+    {
+      "name": "light_ux",
+      "type": "direction",
+      "reads": {"source": "light_ux"}
+    },
+    {
+      "name": "light_uy",
+      "type": "direction",
+      "reads": {"source": "light_uy"}
+    }
+  ],
+  "layers": [
+    {"neurons": 12, "activation": "tanh"}
+  ],
+  "outputs": [
+    {"name": "speed", "type": "motor", "activation": "tanh"},
+    {"name": "turn", "type": "motor", "activation": "tanh"}
+  ]
+}

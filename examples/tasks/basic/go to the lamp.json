@@ -1,0 +1,40 @@
+{
+  "description": "A lamp stands at a random place in a round arena. Do the robots reach it?",
+  "parameters": {
+    "robots": {"value": 20, "about": "Number of robots", "low": 1, "high": 200},
+    "duration": {"value": 120, "about": "Length of a trial", "unit": "s"},
+    "size": {"value": 1.5, "about": "Radius of the arena", "unit": "m", "low": 0.5, "high": 5}
+  },
+  "scenario": {
+    "duration": "=duration",
+    "arena": {"circle": [0, 0, "=size"]},
+    "robots": {"n": "=robots"},
+    "senses": ["proximity", "light", "light_direction"],
+    "light": {
+      "placement": {"circle": [0, 0, "=size - 0.4"]},
+      "falloff": 1
+    },
+    "measures": [
+      {
+        "name": "area_after_light",
+        "label": "Robots at the lamp (share)",
+        "area": 1,
+        "radius": 0.5,
+        "window": 30
+      },
+      {"name": "wall_contact", "label": "Time against the wall (share)", "window": 60}
+    ],
+    "areas": [
+      {"id": 1, "value": 0, "circle": [0, 0, 0.5], "at_light": true}
+    ]
+  },
+  "fitness": {
+    "reach the lamp": {
+      "description": "Nearly all robots at the lamp in the last 30 s, and none stuck along the wall.",
+      "cases": [
+        {"measure": "Robots at the lamp (share)", "aim": "max", "enough": 0.9},
+        {"measure": "Time against the wall (share)", "aim": "min", "enough": 0.05}
+      ]
+    }
+  }
+}

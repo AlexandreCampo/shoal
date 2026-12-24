@@ -1,0 +1,10 @@
+{
+  "my-cluster": {
+    "about": "My university",
+    "partitions": [
+      "batch"
+    ],
+    "cpus": 8,
+    "scratch": "/path/to/my/scratch/folder"
+  }
+}

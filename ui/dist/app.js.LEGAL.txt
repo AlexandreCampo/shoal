@@ -1,0 +1,61 @@
+Bundled license information:
+
+lucide-preact/dist/esm/shared/src/utils.js:
+lucide-preact/dist/esm/defaultAttributes.js:
+lucide-preact/dist/esm/Icon.js:
+lucide-preact/dist/esm/createLucideIcon.js:
+lucide-preact/dist/esm/icons/activity.js:
+lucide-preact/dist/esm/icons/arrow-up.js:
+lucide-preact/dist/esm/icons/check.js:
+lucide-preact/dist/esm/icons/chevron-down.js:
+lucide-preact/dist/esm/icons/chevron-right.js:
+lucide-preact/dist/esm/icons/clock-3.js:
+lucide-preact/dist/esm/icons/copy.js:
+lucide-preact/dist/esm/icons/dices.js:
+lucide-preact/dist/esm/icons/download.js:
+lucide-preact/dist/esm/icons/eye.js:
+lucide-preact/dist/esm/icons/flask-conical.js:
+lucide-preact/dist/esm/icons/folder-plus.js:
+lucide-preact/dist/esm/icons/folder.js:
+lucide-preact/dist/esm/icons/gauge.js:
+lucide-preact/dist/esm/icons/git-commit-horizontal.js:
+lucide-preact/dist/esm/icons/graduation-cap.js:
+lucide-preact/dist/esm/icons/history.js:
+lucide-preact/dist/esm/icons/maximize-2.js:
+lucide-preact/dist/esm/icons/maximize.js:
+lucide-preact/dist/esm/icons/message-circle.js:
+lucide-preact/dist/esm/icons/minimize-2.js:
+lucide-preact/dist/esm/icons/palette.js:
+lucide-preact/dist/esm/icons/panel-left.js:
+lucide-preact/dist/esm/icons/pause.js:
+lucide-preact/dist/esm/icons/pencil.js:
+lucide-preact/dist/esm/icons/play.js:
+lucide-preact/dist/esm/icons/plus.js:
+lucide-preact/dist/esm/icons/redo-2.js:
+lucide-preact/dist/esm/icons/repeat-2.js:
+lucide-preact/dist/esm/icons/rewind.js:
+lucide-preact/dist/esm/icons/rotate-ccw.js:
+lucide-preact/dist/esm/icons/save.js:
+lucide-preact/dist/esm/icons/server.js:
+lucide-preact/dist/esm/icons/sigma.js:
+lucide-preact/dist/esm/icons/sliders-horizontal.js:
+lucide-preact/dist/esm/icons/sparkles.js:
+lucide-preact/dist/esm/icons/square-dashed-mouse-pointer.js:
+lucide-preact/dist/esm/icons/square.js:
+lucide-preact/dist/esm/icons/table.js:
+lucide-preact/dist/esm/icons/target.js:
+lucide-preact/dist/esm/icons/toggle-right.js:
+lucide-preact/dist/esm/icons/trash-2.js:
+lucide-preact/dist/esm/icons/triangle-alert.js:
+lucide-preact/dist/esm/icons/undo-2.js:
+lucide-preact/dist/esm/icons/x.js:
+lucide-preact/dist/esm/lucide-preact.js:
+  /**
+   * @license lucide-preact v0.511.0 - ISC
+   *
+   * This source code is licensed under the ISC license.
+   * See the LICENSE file in the root directory of this source tree.
+   */
+
+markdown-it/dist/markdown-it.mjs:
+  /*! markdown-it 15.1.0 https://github.com/markdown-it/markdown-it @license MIT */

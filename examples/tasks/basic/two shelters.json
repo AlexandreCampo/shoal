@@ -1,0 +1,29 @@
+{
+  "description": "Two shelters alike, placed at random on opposite sides. Does the swarm gather under one of them?",
+  "parameters": {
+    "robots": {"value": 30, "about": "Number of robots", "low": 2, "high": 200},
+    "duration": {"value": 1800, "about": "Length of a trial", "unit": "s"},
+    "radius": {"value": 0.6, "about": "Radius of a shelter", "unit": "m", "low": 0.2, "high": 1.2}
+  },
+  "scenario": {
+    "duration": "=duration",
+    "arena": {"circle": [0, 0, 2.74]},
+    "robots": {"n": "=robots"},
+    "senses": ["proximity", "neighbours", "ground"],
+    "areas": [
+      {"id": 1, "value": 1, "sensed": 1, "circle": [-1.2, 0, "=radius"]},
+      {"id": 2, "value": 1, "sensed": 1, "circle": [1.2, 0, "=radius"]}
+    ],
+    "place_areas": {"areas": [1, 2], "radius": [0.8, 1.55], "margin": 0.5},
+    "measures": [
+      {
+        "name": "fuller_area_share",
+        "label": "Robots under the fuller shelter (share)",
+        "areas": [1, 2],
+        "margin": 0.1,
+        "window": 60
+      },
+      {"name": "wall_contact", "label": "Time against the wall (share)", "window": 60}
+    ]
+  }
+}

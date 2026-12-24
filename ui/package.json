@@ -1,0 +1,7 @@
+{
+  "name": "shoal",
+  "private": true,
+  "scripts": { "build": "tsc --noEmit && esbuild src/app.tsx --bundle --minify --legal-comments=external --external:*.otf --outfile=dist/app.js && cp src/index.html fonts/* dist/" },
+  "dependencies": { "lucide-preact": "0.511.0", "markdown-it": "15.1.0", "preact": "10.26.9" },
+  "devDependencies": { "esbuild": "0.25.5", "typescript": "5.8.3" }
+}

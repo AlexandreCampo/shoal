@@ -1,0 +1,99 @@
+{
+  "description": "Food at two places, seen from the nest under a given angle. Robots take food on contact and leave it in the nest. A lamp marks the nest.",
+  "parameters": {
+    "robots": {"value": 20, "about": "Number of robots", "low": 1, "high": 200},
+    "duration": {"value": 3600, "about": "Length of a trial", "unit": "s"},
+    "distance_1": {
+      "value": 6.1,
+      "about": "Distance of source 1 from the nest",
+      "unit": "m",
+      "low": 1.5,
+      "high": 7
+    },
+    "distance_2": {
+      "value": 6.1,
+      "about": "Distance of source 2 from the nest",
+      "unit": "m",
+      "low": 1.5,
+      "high": 7
+    },
+    "angle": {"value": 60, "about": "Angle between the sources", "unit": "°", "low": 20, "high": 90},
+    "half_life": {"value": 60, "about": "Half-life of the marks", "unit": "s", "low": 5, "high": 600},
+    "mark_limit": {"value": 1000, "about": "Most marks the ground can hold", "low": 1, "high": 1000}
+  },
+  "scenario": {
+    "duration": "=duration",
+    "arena": {"circle": [0, 0, 4.9]},
+    "robots": {"n": "=robots", "placements": [{"circle": [0, 0, 4.9]}]},
+    "senses": ["proximity", "pheromone", "gripper", "light", "light_direction", "ground"],
+    "automatic_transfer": true,
+    "ground_sensor": "front",
+    "areas": [
+      {
+        "id": 1,
+        "kind": "source",
+        "nest": 3,
+        "value": 1,
+        "sensed": 0,
+        "circle": [
+          "=round(-3.2 + distance_1 * cos(radians(angle / 2)), 5)",
+          "=round(distance_1 * sin(radians(angle / 2)), 5)",
+          0.44
+        ]
+      },
+      {
+        "id": 2,
+        "kind": "source",
+        "nest": 3,
+        "value": 1,
+        "sensed": 0,
+        "circle": [
+          "=round(-3.2 + distance_2 * cos(radians(angle / 2)), 5)",
+          "=round(-distance_2 * sin(radians(angle / 2)), 5)",
+          0.44
+        ]
+      },
+      {"id": 3, "kind": "nest", "sensed": 1, "circle": [-3.2, 0, 0.54]}
+    ],
+    "light": {"x": -3.2, "y": 0, "falloff": 2, "shadows": false},
+    "pheromone": {
+      "cell": 0.005,
+      "threshold": 0.05,
+      "advantage": 0.006,
+      "saturation": "=mark_limit",
+      "drops": {"radius": 0.028, "half_life": "=half_life", "gain": 1},
+      "aperture": 30,
+      "noise": 0.03
+    },
+    "measures": [
+      {"name": "items_delivered", "label": "Food", "window": "=duration"},
+      {"name": "items_delivered", "label": "Food, last third", "window": "=duration / 3"},
+      {
+        "name": "items_delivered",
+        "label": "Source 1, last third",
+        "window": "=duration / 3",
+        "sources": [1]
+      },
+      {
+        "name": "items_delivered",
+        "label": "Source 2, last third",
+        "window": "=duration / 3",
+        "sources": [2]
+      },
+      {
+        "name": "main_source_share",
+        "label": "Main source, last third (share)",
+        "window": "=duration / 3"
+      }
+    ]
+  },
+  "fitness": {
+    "choose one source": {
+      "description": "Most of the food of the last third comes from one source, and there is food.",
+      "cases": [
+        {"measure": "Main source, last third (share)", "aim": "max", "enough": 0.8},
+        {"measure": "Food, last third", "aim": "max", "enough": 100}
+      ]
+    }
+  }
+}

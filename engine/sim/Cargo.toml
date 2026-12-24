@@ -1,0 +1,12 @@
+[package]
+name = "shoal-sim"
+version = "0.1.0"
+edition = "2021"
+description = "Simulator of robot swarms: small wheeled robots, their senses and tasks; no external crates"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

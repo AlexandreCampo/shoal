@@ -1,0 +1,13 @@
+\section{Traffic on a trail}
+A robot alone needs $T$ seconds for a trip between nest and source. Every robot on the trail adds a delay of $b$ seconds to the trips of the others, because robots that meet slow each other. With $N$ robots, a trip takes
+\[ T_N = T + b N \]
+and the swarm brings home, per minute,
+\[ Q = \frac{60 N}{T_N} \]
+Food per robot therefore falls with $N$, and the total never exceeds
+\[ Q_{max} = \frac{60}{b} \]
+
+\subsection{Two trails}
+If a share $x$ of the robots uses the first of two equal trails, the two flows add up:
+\[ Q_2 = \frac{60 x N}{T + b x N} + \frac{60 (1 - x) N}{T + b (1 - x) N} \]
+Sharing equally gains, compared with one trail,
+\[ G = \frac{Q_2}{Q} \]

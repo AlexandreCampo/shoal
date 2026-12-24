@@ -1,0 +1,6 @@
+{
+  "description": "Control: the response to marks is not steep. Swarms share the sources.",
+  "values": {
+    "guide": {"half": 0.5, "base": 0.02, "band": 0.4, "dose": 0.05, "m": 1, "rate": 1.5869565217391304}
+  }
+}

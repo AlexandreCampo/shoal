@@ -1,0 +1,37 @@
+{
+  "description": "Does the steep response make a swarm choose one of two equal sources, and up to which swarm size?",
+  "task": {"path": "tasks/foraging/two sources.json"},
+  "controllers": [
+    {
+      "path": "controllers/foraging/two feedbacks.assembly.json",
+      "configuration": "collective choice",
+      "name": "steep response"
+    },
+    {
+      "path": "controllers/foraging/two feedbacks.assembly.json",
+      "configuration": "linear response",
+      "name": "linear response"
+    }
+  ],
+  "vary": [
+    {"parameter": "task.robots", "values": [10, 20, 50]}
+  ],
+  "trials": 30,
+  "first_seed": 1,
+  "noise": "standard",
+  "wanted": "For each swarm size, the distribution of the share of food that comes from the main source.",
+  "plots": [
+    {
+      "title": "Share of the food from the main source",
+      "kind": "distribution",
+      "y": "Main source, last third (share)",
+      "y_label": "Share from the main source, last 20 min",
+      "x": "task.robots",
+      "group": "controller",
+      "y_from": 0.45,
+      "y_to": 1.02,
+      "reference": {"value": 0.8, "label": "gathered"}
+    }
+  ],
+  "notes": ""
+}

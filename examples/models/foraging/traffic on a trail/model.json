@@ -1,0 +1,27 @@
+{
+  "parameters": {
+    "T": {"value": 110, "about": "Trip time of a robot alone", "unit": "s", "low": 20, "high": 300},
+    "b": {"value": 1.5, "about": "Delay added by each robot", "unit": "s", "low": 0, "high": 10},
+    "N": {"value": 20, "about": "Number of robots", "low": 1, "high": 150},
+    "x": {"value": 0.5, "about": "Share of the robots on the first trail", "low": 0, "high": 1}
+  },
+  "states": {},
+  "plots": [
+    {
+      "title": "Food per minute levels off with the number of robots",
+      "kind": "curve",
+      "x": "N",
+      "y": "Q",
+      "y_label": "Food per minute (items)",
+      "group": {"parameter": "b", "values": [0.5, 1.5, 4]}
+    },
+    {
+      "title": "What sharing two trails equally gains",
+      "kind": "curve",
+      "x": "N",
+      "y": "G",
+      "y_label": "Food compared with one trail",
+      "group": {"parameter": "b", "values": [0.5, 1.5, 4]}
+    }
+  ]
+}

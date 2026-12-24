@@ -1,0 +1,48 @@
+{
+  "description": "Food at one place. Robots take it on contact and leave it in the nest. A lamp marks the nest.",
+  "parameters": {
+    "robots": {"value": 20, "about": "Number of robots", "low": 1, "high": 200},
+    "duration": {"value": 1800, "about": "Length of a trial", "unit": "s"},
+    "distance": {
+      "value": 3.2,
+      "about": "Distance of the source from the nest",
+      "unit": "m",
+      "low": 1.5,
+      "high": 6
+    },
+    "half_life": {"value": 60, "about": "Half-life of the marks", "unit": "s", "low": 5, "high": 600}
+  },
+  "scenario": {
+    "duration": "=duration",
+    "arena": {"circle": [0, 0, "=distance / 2 + 1.2"]},
+    "robots": {"n": "=robots"},
+    "senses": ["proximity", "pheromone", "gripper", "light", "light_direction", "ground"],
+    "automatic_transfer": true,
+    "ground_sensor": "front",
+    "areas": [
+      {
+        "id": 1,
+        "kind": "source",
+        "nest": 3,
+        "value": 1,
+        "sensed": 0,
+        "circle": ["=distance / 2", 0, 0.44]
+      },
+      {"id": 3, "kind": "nest", "sensed": 1, "circle": ["=-distance / 2", 0, 0.54]}
+    ],
+    "light": {"x": "=-distance / 2", "y": 0, "falloff": 2, "shadows": false},
+    "pheromone": {
+      "cell": 0.005,
+      "threshold": 0.05,
+      "advantage": 0.006,
+      "saturation": 1000,
+      "drops": {"radius": 0.028, "half_life": "=half_life", "gain": 1},
+      "aperture": 30,
+      "noise": 0.03
+    },
+    "measures": [
+      {"name": "items_delivered", "label": "Food", "window": "=duration"},
+      {"name": "items_delivered", "label": "Food, last third", "window": "=duration / 3"}
+    ]
+  }
+}
